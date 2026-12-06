@@ -10,8 +10,8 @@ const base = site.basePath || '';
 const langs = ['es', 'en'];
 
 const ui = {
-  es: { home: 'Inicio', other: 'English', otherLang: 'en', published: 'Publicado', updated: 'Actualizado', empty: 'Aún no hay textos publicados.', back: '← Todos los textos', fingerprint: 'Huella SHA-256 del texto', author: 'Autor', example: 'Texto de ejemplo', auto: 'Traducción automática', machine: 'Traducción automática del original en español.', notOriginal: 'Este texto no fue escrito originalmente en este idioma.', original: 'Leer el original' },
-  en: { home: 'Home', other: 'Español', otherLang: 'es', published: 'Published', updated: 'Updated', empty: 'No texts published yet.', back: '← All texts', fingerprint: 'SHA-256 fingerprint of the text', author: 'Author', example: 'Example text', auto: 'Automatic translation', machine: 'Automatic translation of the original in Spanish.', notOriginal: 'This text was not originally written in English.', original: 'Read the original in Spanish' },
+  es: { home: 'Inicio', other: 'English', otherLang: 'en', published: 'Publicado', updated: 'Actualizado', empty: 'Aún no hay textos publicados.', back: '← Todos los textos', fingerprint: 'Huella SHA-256 del texto', author: 'Autor', example: 'Texto de ejemplo', auto: 'Traducción automática', more: 'Leer', machine: 'Traducción automática del original en español.', notOriginal: 'Este texto no fue escrito originalmente en este idioma.', original: 'Leer el original' },
+  en: { home: 'Home', other: 'Español', otherLang: 'es', published: 'Published', updated: 'Updated', empty: 'No texts published yet.', back: '← All texts', fingerprint: 'SHA-256 fingerprint of the text', author: 'Author', example: 'Example text', auto: 'Automatic translation', more: 'Read', machine: 'Automatic translation of the original in Spanish.', notOriginal: 'This text was not originally written in English.', original: 'Read the original in Spanish' },
 };
 
 const siteName = (lang) => (lang === 'en' ? site.nameEn : site.name);
@@ -50,7 +50,7 @@ ${robots}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="${base}/${lang}/">${esc(siteName(lang))}${logo}</a>
+  <a class="brand" href="${base}/${lang}/" aria-label="${esc(siteName(lang))}" title="${esc(siteName(lang))}">${logo}</a>
   <nav>${altHref ? `<a href="${altHref}" hreflang="${t.otherLang}" lang="${t.otherLang}">${t.other}</a>` : ''}</nav>
 </header>
 <main>
@@ -123,13 +123,12 @@ ${html}
     if (e.example !== 'true') archiveUrls.push(`${site.siteUrl}/${lang}/${e.slug}/`);
   }
 
-  const body = `<ul class="index">${essays[lang]
+  const body = `<div class="cards">${essays[lang]
     .map((e) => {
-      const thumb = e.image ? `<a class="thumb" href="${base}/${lang}/${e.slug}/" tabindex="-1" aria-hidden="true"><img src="${base}/images/${e.image.replace(/(\.\w+)$/, '-thumb$1')}" alt="" width="240" height="240" loading="lazy"></a>` : '';
       const auto = e.machine_translated === 'true' ? ` · ${t.auto}` : '';
-      return `<li${thumb ? ' class="withthumb"' : ''}>${thumb}<div><a href="${base}/${lang}/${e.slug}/">${esc(e.title)}</a><span class="date">${fmtDate(e.date, lang)}${auto}</span>${e.summary ? `<p>${esc(e.summary)}</p>` : ''}</div></li>`;
+      return `<a class="card" href="${base}/${lang}/${e.slug}/"><h2>${esc(e.title)}</h2><span class="date">${fmtDate(e.date, lang)}${auto}</span>${e.summary ? `<p>${esc(e.summary)}</p>` : ''}<span class="more">${t.more} <span aria-hidden="true">→</span></span></a>`;
     })
-    .join('\n')}</ul>`;
+    .join('\n')}</div>`;
   write(`${lang}/index.html`, layout({ lang, title: siteName(lang), body, altHref: otherActive ? `${base}/${otherLang}/` : null }));
 }
 
