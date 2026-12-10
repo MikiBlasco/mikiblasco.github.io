@@ -113,7 +113,8 @@ for (const lang of activeLangs) {
 <p class="back"><a href="${base}/${lang}/">${t.back}</a></p>
 ${exampleNote}${machineNote}
 <h1>${esc(e.title)}</h1>
-<p class="meta">${esc(site.author)} · ${t.published}: ${fmtDate(e.date, lang)}${updated}</p>
+${e.subtitle ? `<p class="subtitle">${esc(e.subtitle)}</p>
+` : ''}<p class="meta">${esc(site.author)} · ${t.published}: ${fmtDate(e.date, lang)}${updated}</p>
 ${cover}<div class="text">
 ${html}
 </div>
@@ -126,7 +127,7 @@ ${html}
   const body = `<div class="cards">${essays[lang]
     .map((e) => {
       const auto = e.machine_translated === 'true' ? ` · ${t.auto}` : '';
-      return `<a class="card" href="${base}/${lang}/${e.slug}/"><h2>${esc(e.title)}</h2><span class="date">${fmtDate(e.date, lang)}${auto}</span>${e.summary ? `<p>${esc(e.summary)}</p>` : ''}<span class="more">${t.more} <span aria-hidden="true">→</span></span></a>`;
+      return `<a class="card" href="${base}/${lang}/${e.slug}/"><h2>${esc(e.title)}</h2>${e.subtitle ? `<p class="card-subtitle">${esc(e.subtitle)}</p>` : ''}<span class="date">${fmtDate(e.date, lang)}${auto}</span>${e.summary ? `<p>${esc(e.summary)}</p>` : ''}<span class="more">${t.more} <span aria-hidden="true">→</span></span></a>`;
     })
     .join('\n')}</div>`;
   write(`${lang}/index.html`, layout({ lang, title: siteName(lang), body, altHref: otherActive ? `${base}/${otherLang}/` : null }));
