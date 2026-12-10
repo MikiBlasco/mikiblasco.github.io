@@ -75,3 +75,4 @@ footer { padding-bottom: 2.5rem; font-size: 0.78rem; color: var(--muted); border
 @media (prefers-reduced-motion: reduce) { .card, .card .more span { transition: none; } .card:hover { transform: none; } }
 .subtitle { font-size: 1.15rem; font-style: italic; color: var(--muted); margin: -0.4rem 0 0.8rem; line-height: 1.4; }
 .card .card-subtitle { margin: 0 0 0.35rem; font-style: italic; color: var(--muted); font-size: 0.98rem; }
+.text + .cover { margin: 2.4rem 0 2.4rem; }

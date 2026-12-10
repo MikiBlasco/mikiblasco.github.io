@@ -115,10 +115,10 @@ ${exampleNote}${machineNote}
 <h1>${esc(e.title)}</h1>
 ${e.subtitle ? `<p class="subtitle">${esc(e.subtitle)}</p>
 ` : ''}<p class="meta">${esc(site.author)} · ${t.published}: ${fmtDate(e.date, lang)}${updated}</p>
-${cover}<div class="text">
+${e.image_position === 'end' ? '' : cover}<div class="text">
 ${html}
 </div>
-<p class="fingerprint">${t.fingerprint}:<br><code>${e.hash}</code></p>
+${e.image_position === 'end' ? cover : ''}<p class="fingerprint">${t.fingerprint}:<br><code>${e.hash}</code></p>
 </article>`;
     write(`${lang}/${e.slug}/index.html`, layout({ lang, title: `${e.title} — ${siteName(lang)}`, body, altHref, desc: e.summary }));
     if (e.example !== 'true') archiveUrls.push(`${site.siteUrl}/${lang}/${e.slug}/`);

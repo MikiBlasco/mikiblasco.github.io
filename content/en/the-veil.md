@@ -5,6 +5,7 @@ date: 2026-11-25
 summary: An essay on the wall that is not in front of our eyes, but made of them.
 translation: el-velo
 machine_translated: true
+image_position: end
 image: el-velo-portada.jpg
 image_alt: A guardian with a spear standing before an immense carved wooden door in a cave, lit by a beam of light.
 ---
